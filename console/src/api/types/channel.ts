@@ -32,6 +32,12 @@ export interface QQConfig extends BaseChannelConfig {
   client_secret: string;
 }
 
+export interface SlackConfig extends BaseChannelConfig {
+  bot_token: string;
+  app_token: string;
+  media_dir: string;
+}
+
 export type ConsoleConfig = BaseChannelConfig;
 
 export interface ChannelConfig {
@@ -40,6 +46,7 @@ export interface ChannelConfig {
   dingtalk: DingTalkConfig;
   feishu: FeishuConfig;
   qq: QQConfig;
+  slack: SlackConfig;
   console: ConsoleConfig;
 }
 
@@ -49,4 +56,5 @@ export type SingleChannelConfig =
   | DingTalkConfig
   | FeishuConfig
   | QQConfig
+  | SlackConfig
   | ConsoleConfig;

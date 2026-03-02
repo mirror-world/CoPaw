@@ -26,6 +26,8 @@ interface ChannelDrawerProps {
 
 // DingTalk doc URL
 const dingtalkDocUrl = "https://copaw.agentscope.io/docs/channels";
+// Slack doc URL
+const slackDocUrl = "https://copaw.agentscope.io/docs/channels";
 
 export function ChannelDrawer({
   open,
@@ -126,6 +128,28 @@ export function ChannelDrawer({
             </Form.Item>
           </>
         );
+      case "slack":
+        return (
+          <>
+            <Form.Item
+              name="bot_token"
+              label="Bot Token"
+              rules={[{ required: true }]}
+            >
+              <Input.Password placeholder="xoxb-your-bot-token" />
+            </Form.Item>
+            <Form.Item
+              name="app_token"
+              label="App Token"
+              rules={[{ required: true }]}
+            >
+              <Input.Password placeholder="xapp-your-app-token" />
+            </Form.Item>
+            <Form.Item name="media_dir" label="Media Dir">
+              <Input placeholder="~/.copaw/media" />
+            </Form.Item>
+          </>
+        );
       default:
         return null;
     }
@@ -151,6 +175,17 @@ export function ChannelDrawer({
               className={styles.dingtalkDocBtn}
             >
               DingTalk Doc
+            </Button>
+          )}
+          {activeKey === "slack" && (
+            <Button
+              type="text"
+              size="small"
+              icon={<LinkOutlined />}
+              onClick={() => window.open(slackDocUrl, "_blank")}
+              className={styles.dingtalkDocBtn}
+            >
+              Slack Doc
             </Button>
           )}
         </div>

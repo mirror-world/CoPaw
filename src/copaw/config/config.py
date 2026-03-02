@@ -52,6 +52,19 @@ class QQConfig(BaseChannelConfig):
     client_secret: str = ""
 
 
+class SlackConfig(BaseChannelConfig):
+    """Slack channel: bot_token (xoxb-*), app_token (xapp-*).
+    
+    - bot_token: Bot User OAuth Token (starts with xoxb-)
+    - app_token: App-Level Token (starts with xapp-*)
+    - media_dir: Directory for downloaded media files
+    """
+    
+    bot_token: str = ""
+    app_token: str = ""
+    media_dir: str = "~/.copaw/media"
+
+
 class ConsoleConfig(BaseChannelConfig):
     """Console channel: prints agent responses to stdout."""
 
@@ -68,6 +81,7 @@ class ChannelConfig(BaseModel):
     dingtalk: DingTalkConfig = DingTalkConfig()
     feishu: FeishuConfig = FeishuConfig()
     qq: QQConfig = QQConfig()
+    slack: SlackConfig = SlackConfig()
     console: ConsoleConfig = ConsoleConfig()
 
 
@@ -194,5 +208,6 @@ ChannelConfigUnion = Union[
     DingTalkConfig,
     FeishuConfig,
     QQConfig,
+    SlackConfig,
     ConsoleConfig,
 ]

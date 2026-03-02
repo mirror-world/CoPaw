@@ -15,6 +15,7 @@ from .discord_ import DiscordChannel
 from .feishu import FeishuChannel
 from .imessage import IMessageChannel
 from .qq import QQChannel
+from .slack import SlackChannel
 
 if TYPE_CHECKING:
     pass
@@ -27,6 +28,7 @@ _BUILTIN: dict[str, type[BaseChannel]] = {
     "dingtalk": DingTalkChannel,
     "feishu": FeishuChannel,
     "qq": QQChannel,
+    "slack": SlackChannel,
     "console": ConsoleChannel,
 }
 

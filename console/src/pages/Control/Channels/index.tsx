@@ -29,6 +29,7 @@ function ChannelsPage() {
       "console",
       "dingtalk",
       "feishu",
+      "slack",
       "imessage",
       "discord",
       "qq",
